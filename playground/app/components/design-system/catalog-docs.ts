@@ -670,7 +670,7 @@ export const docsApis = {
         prop("title", "string", "obrigatória", "Título do fluxo."),
         prop("description", "string", "obrigatória", "Texto de apoio. Se cortar, ganha tooltip."),
         prop("icon", "string", "obrigatória", "Ícone Lucide. md: 20px na pílula 48px; sm: 16px na pílula 32px."),
-        prop("color", "primary | success | attention | warning | new | blocked | ai", "primary", "Cor da pílula. primary é azul (#d9eaff, ícone da marca); success (Financeiro) verde (#e8f8ef / #05750a); new (TI) ícone lavanda (#2b209c). ai usa surface-ai/text-ai. No hover, título e seta usam essa cor. ⚠️ Sem mapeamento no Figma."),
+        prop("color", "primary | success | attention | warning | new | blocked | ai", "primary", "Cor da pílula. primary System (#e4f2ff + marca); success Financeiro (#e2eee1 / #05750a); warning Pricing (#ffe7ec / #c2113b); new TI (#e9e2f7 / #2b209c). ai usa surface-ai/text-ai. No hover, título e seta usam essa cor. ⚠️ Sem mapeamento no Figma."),
         prop("size", "md | sm", "md", "md na home (48px). sm nos subitens do módulo (32px)."),
         prop("to", "RouteLocationRaw", "—", "Vira link. Sem valor, continua botão."),
         prop("disabled", "boolean", "false", "Fluxo ainda indisponível. Troca o rodapé por Em breve."),
