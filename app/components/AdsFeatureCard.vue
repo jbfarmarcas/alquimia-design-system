@@ -24,10 +24,13 @@
         @click="onMainClick"
       >
         <span
-          class="grid size-[var(--ads-feature-icon-box)] shrink-0 place-items-center rounded-[var(--ads-radius-sm)]"
+          class="grid size-[var(--ads-feature-icon-box-current)] shrink-0 place-items-center rounded-[var(--ads-radius-sm)]"
           :class="iconBoxClass"
         >
-          <UIcon :name="icon" class="size-5" />
+          <UIcon
+            :name="icon"
+            class="size-[var(--ads-feature-icon-glyph)]"
+          />
         </span>
         <span class="min-w-0 flex-1">
           <span class="block text-[length:var(--ads-feature-title-size)] font-bold leading-[1.3]" :class="titleClass">
@@ -51,7 +54,7 @@
         <UIcon
           v-if="!disabled"
           name="i-lucide-arrow-right"
-          class="size-5 shrink-0 text-[var(--ads-border-icon-support)] transition-colors duration-150 ease-out"
+          class="size-[var(--ads-feature-icon-glyph)] shrink-0 text-[var(--ads-border-icon-support)] transition-colors duration-150 ease-out"
           :class="accentHoverClass"
         />
       </component>
@@ -123,8 +126,9 @@ export interface AdsFeatureCardAction {
 
 /**
  * Cor da pílula do ícone.
- * primary: fundo `--ads-feature-accent-blue`, ícone da marca.
- * success: fundo `--ads-feature-accent-green`, ícone `--ads-feature-accent-green-icon`.
+ * primary: System — fundo `--ads-feature-accent-blue`, ícone da marca.
+ * success: Financeiro — fundo `--ads-feature-accent-green`, ícone `--ads-feature-accent-green-icon`.
+ * new: TI — fundo status-new, ícone `--ads-feature-accent-lavender-icon`.
  */
 export type AdsFeatureCardColor =
   | "primary"
@@ -135,13 +139,16 @@ export type AdsFeatureCardColor =
   | "blocked"
   | "ai";
 
+/** md = home (48px); sm = subitens do módulo (32px). */
+export type AdsFeatureCardSize = "md" | "sm";
+
 /** Fundo e cor da variação. O hover do título e da seta usa `fg`; o fundo da pílula mistura os dois. */
 const iconTone: Record<AdsFeatureCardColor, { bg: string; fg: string }> = {
   primary: { bg: "var(--ads-feature-accent-blue)", fg: "var(--ads-text-brand)" },
   success: { bg: "var(--ads-feature-accent-green)", fg: "var(--ads-feature-accent-green-icon)" },
   attention: { bg: "var(--ads-status-attention-100)", fg: "var(--ads-status-attention-800)" },
   warning: { bg: "var(--ads-status-warning-100)", fg: "var(--ads-status-warning-800)" },
-  new: { bg: "var(--ads-status-new-100)", fg: "var(--ads-status-new-800)" },
+  new: { bg: "var(--ads-status-new-100)", fg: "var(--ads-feature-accent-lavender-icon)" },
   blocked: { bg: "var(--ads-status-void-100)", fg: "var(--ads-status-void-800)" },
   ai: { bg: "var(--ads-surface-ai)", fg: "var(--ads-text-ai)" },
 };
@@ -154,6 +161,8 @@ const props = withDefaults(
     icon: string;
     /** Cor da pílula. No hover, título e seta usam essa cor e o fundo da pílula escurece. */
     color?: AdsFeatureCardColor;
+    /** md na home; sm nos subitens do módulo (ícone menor). */
+    size?: AdsFeatureCardSize;
     /** Vira link. Sem valor, continua botão. */
     to?: RouteLocationRaw;
     disabled?: boolean;
@@ -167,6 +176,7 @@ const props = withDefaults(
   }>(),
   {
     color: "primary",
+    size: "md",
     to: undefined,
     disabled: false,
     hoverable: true,
@@ -238,10 +248,17 @@ const accentHoverClass = computed(() =>
  * O AdsCard não aplica o hover de borda. Aqui ficam o padding, as cores da variação
  * e o desabilitado sem opacidade, porque o conteúdo já troca para as cores terciárias.
  */
+const isSmall = computed(() => props.size === "sm");
+
+/** Tamanho via CSS var — uma classe estática no template (Tailwind + todos os subitens). */
 const cardStyle = computed(() => ({
   "--ads-card-disabled-opacity": "1",
   "--ads-feature-icon-bg": iconTone[props.color].bg,
   "--ads-feature-icon-fg": iconTone[props.color].fg,
+  "--ads-feature-icon-box-current": isSmall.value
+    ? "var(--ads-feature-icon-box-sm)"
+    : "var(--ads-feature-icon-box)",
+  "--ads-feature-icon-glyph": isSmall.value ? "16px" : "20px",
   padding: "var(--ads-feature-padding)",
 }));
 

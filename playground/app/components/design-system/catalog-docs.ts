@@ -669,8 +669,9 @@ export const docsApis = {
       props: [
         prop("title", "string", "obrigatória", "Título do fluxo."),
         prop("description", "string", "obrigatória", "Texto de apoio. Se cortar, ganha tooltip."),
-        prop("icon", "string", "obrigatória", "Ícone Lucide, 20px, dentro da pílula de 48px."),
-        prop("color", "primary | success | attention | warning | new | blocked | ai", "primary", "Cor da pílula. primary é azul (#d9eaff, ícone da marca) e success é verde (#e8f8ef / #16a34a). ai usa surface-ai/text-ai. No hover, título e seta usam essa cor. ⚠️ Sem mapeamento no Figma."),
+        prop("icon", "string", "obrigatória", "Ícone Lucide. md: 20px na pílula 48px; sm: 16px na pílula 32px."),
+        prop("color", "primary | success | attention | warning | new | blocked | ai", "primary", "Cor da pílula. primary é azul (#d9eaff, ícone da marca); success (Financeiro) verde (#e8f8ef / #05750a); new (TI) ícone lavanda (#2b209c). ai usa surface-ai/text-ai. No hover, título e seta usam essa cor. ⚠️ Sem mapeamento no Figma."),
+        prop("size", "md | sm", "md", "md na home (48px). sm nos subitens do módulo (32px)."),
         prop("to", "RouteLocationRaw", "—", "Vira link. Sem valor, continua botão."),
         prop("disabled", "boolean", "false", "Fluxo ainda indisponível. Troca o rodapé por Em breve."),
         prop("hoverable", "boolean", "true", "Hover colore título e seta com a variação e escurece o fundo da pílula. Borda e sombra ficam. false desliga."),
