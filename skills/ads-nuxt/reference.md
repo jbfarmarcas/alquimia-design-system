@@ -356,6 +356,8 @@ Props:
   icon: string;
   /** Cor da pílula. No hover, título e seta usam essa cor e o fundo da pílula escurece. */
   color?: AdsFeatureCardColor;
+  /** md na home; sm nos subitens do módulo (ícone menor). */
+  size?: AdsFeatureCardSize;
   /** Vira link. Sem valor, continua botão. */
   to?: RouteLocationRaw;
   disabled?: boolean;
@@ -392,6 +394,8 @@ type AdsFeatureCardColor =
 | "new"
 | "blocked"
 | "ai";
+
+type AdsFeatureCardSize = "md" | "sm";
 ```
 
 Eventos:
