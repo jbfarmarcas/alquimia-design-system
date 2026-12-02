@@ -125,10 +125,11 @@ export interface AdsFeatureCardAction {
 }
 
 /**
- * Cor da pílula do ícone.
- * primary: System — fundo `--ads-feature-accent-blue`, ícone da marca.
- * success: Financeiro — fundo `--ads-feature-accent-green`, ícone `--ads-feature-accent-green-icon`.
- * new: TI — fundo status-new, ícone `--ads-feature-accent-lavender-icon`.
+ * Cor da pílula do ícone (produtos da home).
+ * primary: System — Pesquisa.
+ * success: Financeiro — Simulação.
+ * warning: Pricing — Minha estratégia.
+ * new: TI — Relatórios.
  */
 export type AdsFeatureCardColor =
   | "primary"
@@ -147,8 +148,8 @@ const iconTone: Record<AdsFeatureCardColor, { bg: string; fg: string }> = {
   primary: { bg: "var(--ads-feature-accent-blue)", fg: "var(--ads-text-brand)" },
   success: { bg: "var(--ads-feature-accent-green)", fg: "var(--ads-feature-accent-green-icon)" },
   attention: { bg: "var(--ads-status-attention-100)", fg: "var(--ads-status-attention-800)" },
-  warning: { bg: "var(--ads-status-warning-100)", fg: "var(--ads-status-warning-800)" },
-  new: { bg: "var(--ads-status-new-100)", fg: "var(--ads-feature-accent-lavender-icon)" },
+  warning: { bg: "var(--ads-feature-accent-red)", fg: "var(--ads-feature-accent-red-icon)" },
+  new: { bg: "var(--ads-feature-accent-lavender)", fg: "var(--ads-feature-accent-lavender-icon)" },
   blocked: { bg: "var(--ads-status-void-100)", fg: "var(--ads-status-void-800)" },
   ai: { bg: "var(--ads-surface-ai)", fg: "var(--ads-text-ai)" },
 };
