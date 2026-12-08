@@ -55,7 +55,11 @@ export type AdsFilterCheckState = "all" | "none" | "partial";
 const MONTH_VALUE = /^(\d{4})-(\d{2})$/;
 
 export const normalizeFilterQuery = (query: string): string =>
-  query.trim().toLocaleLowerCase("pt-BR");
+  query
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("pt-BR")
+    .trim();
 
 export const groupFilterOptions = (
   options: readonly AdsFilterOption[],
@@ -69,8 +73,8 @@ export const groupFilterOptions = (
   const exact: AdsFilterOption[] = [];
   const matches: AdsFilterOption[] = [];
   for (const option of options) {
-    const label = option.label.toLocaleLowerCase("pt-BR");
-    const subtitle = option.subtitle?.toLocaleLowerCase("pt-BR") ?? "";
+    const label = normalizeFilterQuery(option.label);
+    const subtitle = normalizeFilterQuery(option.subtitle ?? "");
     if (label === normalized) exact.push(option);
     else if (label.includes(normalized) || subtitle.includes(normalized)) matches.push(option);
   }
